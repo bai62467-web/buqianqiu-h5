@@ -59,6 +59,8 @@
     }, 1050);
   }
 
+  // 暴露给移动端入口（m.html）直接触发，避免部分移动浏览器触摸/全屏导致 click 丢失
+  window.__H5_enterNext = enterNext;
   sun.addEventListener('click', enterNext);
   sun.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
