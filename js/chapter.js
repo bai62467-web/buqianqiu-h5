@@ -273,10 +273,17 @@
     if (threeReady) return;
     threeReady = true;
     readScale();
+    // 移动端降低渲染开销（低分辨率+关抗锯齿），避免手机 GPU/内存不足导致页面被浏览器重载
+    var mob = /Android|iPhone|iPad|iPod|Mobile|MicroMessenger|HarmonyOS/i.test(navigator.userAgent || '');
+    if (!mob) {
+      try {
+        mob = window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(hover: none)').matches;
+      } catch (e) { mob = false; }
+    }
 
     /* --- 墓室 --- */
-    renderer = new THREE.WebGLRenderer({ canvas: tombCanvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer = new THREE.WebGLRenderer({ canvas: tombCanvas, antialias: !mob, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mob ? 1.25 : 2));
     renderer.setSize(PANEL_W, PANEL_H, false);
     renderer.setClearColor(0x000000, 0);
     renderer.outputEncoding = THREE.sRGBEncoding;
@@ -309,8 +316,8 @@
     controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
 
     /* --- 印章 --- */
-    sealRenderer = new THREE.WebGLRenderer({ canvas: sealCanvas, antialias: true, alpha: true });
-    sealRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    sealRenderer = new THREE.WebGLRenderer({ canvas: sealCanvas, antialias: !mob, alpha: true });
+    sealRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mob ? 1.25 : 2));
     sealRenderer.setSize(SEAL_W, SEAL_H, false);
     sealRenderer.setClearColor(0x000000, 0);
     sealRenderer.outputEncoding = THREE.sRGBEncoding;
