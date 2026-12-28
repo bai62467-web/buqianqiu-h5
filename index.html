@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>卜千秋夫妇升仙图 · 开始</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="viewport">
+  <!-- 1920x1080 设计舞台，等比缩放适配屏幕 -->
+  <div id="stage" class="stage">
+
+    <!-- ============ 开始界面 ============ -->
+    <img class="bg" src="assets/start/bg.webp" alt="" draggable="false">
+    <div class="wash" aria-hidden="true"></div>
+
+    <!-- 太阳金乌（可点击，进入下一界面） -->
+    <div class="sun" id="sun" role="button" tabindex="0" aria-label="点击太阳金乌，进入下一界面">
+      <div class="halo" aria-hidden="true">
+        <span class="glow"></span>
+        <span class="ring"></span>
+        <span class="ring ring--soft"></span>
+      </div>
+      <div class="sun-float">
+        <img class="sun-img" src="assets/start/sun.webp" alt="太阳金乌" draggable="false">
+      </div>
+    </div>
+
+    <!-- 卜千秋（妻）：从右侧淡入移动到位 -->
+    <div class="actor wife" aria-hidden="true">
+      <img src="assets/start/wife.webp" alt="" draggable="false">
+    </div>
+
+    <!-- 卜千秋（夫）：从左侧淡入移动到位 -->
+    <div class="actor husband" aria-hidden="true">
+      <img src="assets/start/husband.webp" alt="" draggable="false">
+    </div>
+
+    <!-- 四朵祥云：跟随人物淡入移动，到位后细微漂浮 -->
+    <div class="cloud cloud--bl" aria-hidden="true"><div class="cloud-idle"><img src="assets/start/cloud_bl.webp" alt="" draggable="false"></div></div>
+    <div class="cloud cloud--tr" aria-hidden="true"><div class="cloud-idle"><img src="assets/start/cloud_tr.webp" alt="" draggable="false"></div></div>
+    <div class="cloud cloud--br" aria-hidden="true"><div class="cloud-idle"><img src="assets/start/cloud_br.webp" alt="" draggable="false"></div></div>
+    <div class="cloud cloud--tl" aria-hidden="true"><div class="cloud-idle"><img src="assets/start/cloud_tl.webp" alt="" draggable="false"></div></div>
+
+    <!-- 点击太阳后的红日放大转场 -->
+    <div class="transition" aria-hidden="true">
+      <div class="transition__disk"></div>
+    </div>
+
+    <!-- ============ 第一章：墓室模型展示 ============ -->
+    <section class="chapter chapter--tomb" id="sceneTomb" hidden aria-label="墓室模型展示">
+
+      <!-- 背景介绍 -->
+      <div class="tomb-intro" id="tombIntro">
+        <p class="tomb-intro__eyebrow">第一章 · 升仙图之始</p>
+        <p class="tomb-intro__text">卜千秋夫妇图在1976年6月发现于邙山南麓之烧沟村西，是一座西汉中期稍晚墓，年代约当昭帝至宣帝之间（公元前86—前49年），属于郡级官吏的墓葬。</p>
+        <button class="continue-hint" id="introContinue" type="button">点击继续</button>
+      </div>
+
+      <!-- 墓室模型 + 右侧文字 -->
+      <div class="tomb-main" id="tombMain" hidden>
+        <div class="tomb-panel" id="tombPanel">
+          <canvas class="tomb-canvas" id="tombCanvas" aria-label="墓室三维模型"></canvas>
+          <canvas class="seal-canvas" id="sealCanvas" hidden aria-label="卜千秋印三维模型"></canvas>
+
+          <!-- 交互点：小黑四方块（卜千秋印） -->
+          <button class="hotspot hotspot--seal" id="hotSeal" type="button" hidden aria-label="查看卜千秋印">
+            <span class="hotspot__core"></span>
+            <span class="hotspot__label">卜千秋印</span>
+          </button>
+          <!-- 交互点：后山墙正中 -->
+          <button class="hotspot hotspot--wall" id="hotWall" type="button" hidden aria-label="后山墙正中">
+            <span class="hotspot__core"></span>
+            <span class="hotspot__label">后山墙正中</span>
+          </button>
+
+          <p class="tomb-panel__hint" id="modelHint">拖动旋转 · 滚轮缩放（俯视角度）</p>
+        </div>
+
+        <aside class="tomb-text">
+          <p class="tomb-text__eyebrow" id="textEyebrow">墓室结构</p>
+          <h2 class="tomb-text__title" id="textTitle">空心砖砌筑</h2>
+          <p class="tomb-text__body" id="textBody">墓室用空心砖砌筑，深邃坚固，结构工巧。由墓道、主室、左右耳室等部分组成。</p>
+          <p class="tomb-text__tip" id="textTip">拖动模型旋转 · 滚轮缩放 · 点击墓室中的小黑方块</p>
+          <div class="tomb-seal-example" id="sealExample" hidden>
+            <img src="assets/images/seal_imprint.webp" alt="卜千秋印印文示例" draggable="false">
+            <p>印文示例 · 白文“卜千秋印”</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 后山墙壁画展示入口 UI（镜头拉近到后山墙后出现） -->
+      <div class="wall-entry" id="wallEntry" hidden>
+        <p class="wall-entry__caption">后山墙正中 · 方相氏与青龙白虎</p>
+        <p class="wall-entry__hint" id="wallEntryHint">点击壁画，进入「后山墙壁画」展示</p>
+        <div class="wall-entry__actions">
+          <button class="ghost-btn ghost-btn--solid" id="wallEnterBtn" type="button">进入后山墙壁画</button>
+        </div>
+        <p class="wall-entry__toast" id="wallToast" hidden>「后山墙壁画」展示环节待接入</p>
+      </div>
+
+      <!-- 3D 壁画上的悬停热区（透明，投影到屏幕位置） -->
+      <button class="mural-hot" id="muralHot" type="button" hidden aria-label="后山墙壁画"></button>
+
+      <!-- 后山墙壁画（全）展示：模型消失，整图位于左侧 2/3 -->
+      <section class="backwall-full" id="backwallFull" hidden aria-label="后山墙壁画">
+        <div class="backwall-full__img-wrap">
+          <img class="backwall-full__img" id="backwallFullImg" src="assets/images/backwall_full.webp" alt="后山墙壁画（全）" draggable="false">
+        </div>
+        <!-- 动态方相氏（WebGL 网格形变，覆盖在壁画中方相氏的位置上，略大 15%） -->
+        <div class="fxs" id="fxsWrap" role="button" tabindex="0" hidden aria-label="方相氏">
+          <div class="fxs-glow" aria-hidden="true"></div>
+          <canvas class="fxs-canvas" id="fxsCanvas"></canvas>
+        </div>
+
+        <!-- 动态青龙白虎（同一图层热区集合：一个状态、同一交互） -->
+        <div class="qhlh-set" aria-hidden="false">
+          <div class="fxs qhlh-fig" id="qinglongWrap" role="button" tabindex="0" hidden aria-label="青龙">
+            <div class="fxs-glow" aria-hidden="true"></div>
+            <canvas class="fxs-canvas" id="qinglongCanvas"></canvas>
+          </div>
+          <div class="fxs qhlh-fig" id="baihuWrap" role="button" tabindex="0" hidden aria-label="白虎">
+            <div class="fxs-glow" aria-hidden="true"></div>
+            <canvas class="fxs-canvas" id="baihuCanvas"></canvas>
+          </div>
+        </div>
+        <aside class="backwall-full__text" id="backwallText">
+          <p class="backwall-full__eyebrow" id="backwallEyebrow">后山墙壁画</p>
+          <h2 class="backwall-full__title" id="backwallTitle">方相氏与青龙白虎</h2>
+          <p class="backwall-full__body" id="backwallBody">在后山墙正中绘一大耳熊面的怪兽，赤膊裸足，着紫衣红裙，作推拿状，以下绘青龙白虎。</p>
+          <p class="backwall-full__tip" id="backwallTip"></p>
+          <button class="exorcise-btn" id="exorciseBtn" type="button" hidden>辟邪打鬼</button>
+        </aside>
+      </section>
+
+      <!-- 驼色泥土幕布转场 -->
+      <div class="curtain" id="curtain" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ 辟邪打鬼小游戏 ============ -->
+    <section class="game-scene" id="gameScene" hidden aria-label="辟邪打鬼小游戏">
+      <div class="game-door" id="gameDoor" hidden aria-hidden="true">
+        <div class="door-frame">
+          <div class="door-leaf door-leaf--left"></div>
+          <div class="door-leaf door-leaf--right"></div>
+          <span class="door-knob"></span>
+        </div>
+      </div>
+
+      <div class="game-showcase" id="gameShowcase" hidden aria-hidden="true">
+        <div class="show-item show-boss"><img src="assets/ghosts/boss.webp" alt=""></div>
+        <div class="show-item show-ma"><img src="assets/ghosts/ma.webp" alt=""></div>
+        <div class="show-item show-he"><img src="assets/ghosts/he.webp" alt=""></div>
+        <div class="show-item show-she"><img src="assets/ghosts/she.webp" alt=""></div>
+        <div class="show-item show-gong"><img src="assets/ghosts/gong.webp" alt=""></div>
+        <div class="show-item show-gun"><img src="assets/ghosts/gun.webp" alt=""></div>
+      </div>
+
+      <div class="game-hud" id="gameHud" hidden>
+        <span class="game-hud__label">邪祟已驱除</span>
+        <span class="game-hud__count"><b id="ghostDefeated">0</b> / <span id="ghostTotal">32</span></span>
+        <span class="game-hud__hint">点击邪祟反复击打 · 方相氏与青龙白虎会助你驱除漏网之祟</span>
+      </div>
+
+      <div class="ghost-layer" id="ghostLayer"></div>
+
+      <div class="game-rules" id="gameRules" hidden>
+        <div class="game-rules__gate"></div>
+        <div class="game-rules__inner">
+          <p class="game-rules__subtitle">请和“方相氏”一起“执戈扬盾”驱邪避害保卫“卜清秋夫妇”</p>
+          <h3 class="game-rules__title">辟邪打鬼 · 游戏规则</h3>
+          <ul class="game-rules__list">
+            <li>点击（或连续点击）从右侧涌来的邪祟即可将其驱除；每点击一次，邪祟缩小 10%。</li>
+            <li>有的邪祟需要多点几次才会消失；最后的 boss 最耐打，连续点击 10 次才能消灭。</li>
+            <li>漏掉的邪祟会由方相氏、青龙、白虎替你驱除——不会失败，放心点！</li>
+            <li>共 32 只邪祟（约 45 秒），全部驱除即通关。</li>
+          </ul>
+          <div class="game-guide" aria-hidden="true">
+            <div class="guide-stage">
+              <img class="guide-ghost" src="assets/ghosts/she.webp" alt="">
+              <div class="guide-cursor">
+                <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">
+                  <path d="M5 2 L5 20 L10.2 15.6 L13.6 22 L16.6 20.4 L13.2 14.2 L19.5 14.0 Z" fill="#3b2417" stroke="#fff6e6" stroke-width="1.3" stroke-linejoin="round"/>
+                </svg>
+                <span class="guide-ripple"></span>
+              </div>
+            </div>
+            <p class="guide-caption">多次点击邪祟，直到它消失</p>
+          </div>
+          <button class="ghost-btn ghost-btn--solid game-start-btn" id="gameStartBtn" type="button">开始打鬼</button>
+          <p class="game-rules__tip" id="gameRulesTip"></p>
+        </div>
+      </div>
+
+      <div class="game-toast" id="gameToast" hidden></div>
+    </section>
+
+    <!-- ============ 打鬼之后：打鬼与升仙 ============ -->
+    <section class="ending-scene" id="endingScene" hidden aria-label="打鬼与升仙">
+      <div class="ending-inner">
+        <img class="ending-mural" src="assets/images/backwall_full.webp" alt="后山墙壁画" draggable="false">
+        <p class="ending-text">古代打鬼与<button class="ascend-link" id="ascendLink" type="button">升仙</button>是互为因果关系，升仙是目的，而打鬼则为升仙清道。</p>
+        <p class="ending-tip" id="endingTip"></p>
+      </div>
+    </section>
+
+    <!-- ============ 升仙图：画幅展开 + 墓室模型 + 文字介绍 ============ -->
+    <section class="ascend-scene" id="ascendScene" hidden aria-label="卜千秋夫妇升仙图">
+      <div class="ascend-scroll" id="ascendScroll">
+        <div class="ascend-scroll__glow" aria-hidden="true"></div>
+        <div class="ascend-scroll__paper">
+          <img class="ascend-scroll__img" id="ascendMap" src="assets/images/ascend_map.webp" alt="卜千秋夫妇升仙图" draggable="false">
+        </div>
+        <span class="ascend-rod ascend-rod--center" aria-hidden="true"></span>
+        <span class="ascend-rod ascend-rod--left" aria-hidden="true"></span>
+        <span class="ascend-rod ascend-rod--right" aria-hidden="true"></span>
+        <button class="ascend-map-hot" id="ascendMapHot" type="button" hidden aria-label="点击升仙图"></button>
+      </div>
+      <div class="ascend-lower">
+        <div class="ascend-model">
+          <canvas class="ascend-model__canvas" id="ascendModelCanvas" aria-label="墓室模型（可拖动旋转）"></canvas>
+          <button class="ascend-hot" id="ascendRidgeHot" type="button" tabindex="-1" aria-label="升仙图所在位置：墓顶平脊">
+            <span class="ascend-hot__core"></span>
+            <span class="ascend-hot__label">升仙图所在 · 墓顶平脊</span>
+          </button>
+          <p class="ascend-model__hint">拖动旋转（俯视角度）</p>
+        </div>
+        <aside class="ascend-text">
+          <p class="ascend-text__eyebrow">墓顶平脊 · 升仙图</p>
+          <h2 class="ascend-text__title">卜千秋夫妇升仙图</h2>
+          <p class="ascend-text__body">此墓墓顶平脊上绘一幅完美的卜千秋夫妇升仙图，长4.51、宽0.31米。</p>
+          <p class="ascend-text__tip" id="ascendTip"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 升仙图分砖（20 块 → 5×4）+ 拼图介绍 ============ -->
+    <section class="puzzle-intro" id="puzzleIntro" hidden aria-label="升仙图二十块砖">
+      <div class="puzzle-pieces" id="puzzlePieces"></div>
+      <aside class="puzzle-text" id="puzzleText">
+        <p class="puzzle-text__eyebrow">升仙图 · 二十块砖</p>
+        <h2 class="puzzle-text__title">砖上画卷</h2>
+        <p class="puzzle-text__body">图中在二十块砖上从前至后依次绘女娲、月亮、持节方士（着羽衣仙翁）、二青龙、双枭羊、朱雀、白虎、仙女、奔兔、猎犬、蟾蜍、卜千秋夫妇（男乘龙蛇，女乘三头凤）、伏羲、太阳、黄蛇等。</p>
+        <p class="puzzle-text__tip" id="puzzleTip"></p>
+        <button class="ghost-btn ghost-btn--solid puzzle-start-btn" id="puzzleStartBtn" type="button" hidden>开始拼图</button>
+      </aside>
+    </section>
+
+    <!-- ============ 升仙图：神仙人物动态 + 依次高亮讲解 ============ -->
+    <section class="figure-scene" id="figureScene" hidden aria-label="升仙图 · 神仙与人物">
+      <div class="fig-stage" id="figStage">
+        <div class="fig-half fig-half--top" aria-hidden="true"></div>
+        <div class="fig-half fig-half--bottom" aria-hidden="true"></div>
+        <div class="fig-layer" id="figLayer"></div>
+      </div>
+      <div class="fig-lower">
+        <div class="fig-brick is-empty" id="figBrick">
+          <img id="figBrickImg" alt="原砖拓片" draggable="false">
+          <p class="fig-brick__cap" id="figBrickCap"></p>
+        </div>
+        <aside class="fig-desc" id="figDesc">
+          <p class="fig-desc__eyebrow">升仙图 · 形象说明</p>
+          <h2 class="fig-desc__title" id="figName"></h2>
+          <p class="fig-desc__body" id="figBody">点击上方高亮的神仙或人物，查看其原砖图与形象说明。</p>
+          <p class="fig-desc__tip" id="figTip"></p>
+        </aside>
+      </div>
+      <!-- 依次介绍之后的尾声文字（占画幅下半 1/3） -->
+      <div class="fig-closing" id="figClosing" aria-hidden="true">
+        <p class="fig-closing__eyebrow">升仙图 · 尾声</p>
+        <p class="fig-closing__text">它拉开了长长的升仙队伍，显得气势雄大而壮观，完全是一个“飞龙乘云，腾蛇游雾”的逍遥世界。贾谊《惜誓》中所描绘的“飞朱雀使先驱兮，驾太一之象舆；苍龙蚴虬于左掺兮，白虎骋而为右腓”的场面，在这里得到了形象而具体的表现。</p>
+      </div>
+    </section>
+
+    <!-- ============ 结尾：后山墙壁画 + 升仙图原图 + 字幕 ============ -->
+    <section class="finale-scene" id="finaleScene" hidden aria-label="结尾">
+      <img class="finale-backwall" id="finaleBackwall" src="assets/images/backwall_top.webp" alt="后山墙壁画" draggable="false">
+      <div class="finale-scroll" id="finaleScroll">
+        <img src="assets/images/ascend_map.webp" alt="卜千秋夫妇升仙图" draggable="false">
+      </div>
+      <!-- 5s 后高亮：升仙图中的月亮（用月亮抠图） -->
+      <button class="finale-moon" id="finaleMoon" type="button" hidden aria-label="点击月亮">
+        <span class="finale-moon__glow" aria-hidden="true"></span>
+        <img src="assets/figures/yueliang.webp" alt="月亮" draggable="false">
+      </button>
+      <div class="finale-text-wrap" id="finaleTextWrap">
+        <p class="finale-eyebrow">卜千秋墓壁画</p>
+        <p class="finale-text">卜千秋墓中的壁画虽然笼罩着浓烈的宗教迷信色彩，但却展现了汉人心目中生机勃勃的大千世界。它描绘的鬼神魔怪，丝毫没有悲哀、枯死、沮丧的情调，也没有阴森恐怖之感，画面所揭示的疾驰运动、奔放不息的韵致旋律，给人以奇拔的想象以及对美妙境界的憧憬、向往和追求。</p>
+      </div>
+    </section>
+
+    <!-- ============ 结束画面：卜千秋夫妇一左一右，中间一轮月亮 + 竖排“结束” ============ -->
+    <section class="end-scene" id="endScene" hidden aria-label="结束">
+      <img class="end-bg" src="assets/start/bg.webp" alt="" draggable="false">
+      <div class="wash" aria-hidden="true"></div>
+      <div class="actor wife" aria-hidden="true"><img src="assets/start/wife.webp" alt="" draggable="false"></div>
+      <div class="actor husband" aria-hidden="true"><img src="assets/start/husband.webp" alt="" draggable="false"></div>
+      <div class="cloud cloud--bl" aria-hidden="true"><div class="cloud-idle"><img src="assets/start/cloud_bl.webp" alt="" draggable="false"></div></div>
+      <div class="cloud cloud--tr" aria-hidden="true"><div class="cloud-idle"><img src="assets/start/cloud_tr.webp" alt="" draggable="false"></div></div>
+      <div class="cloud cloud--br" aria-hidden="true"><div class="cloud-idle"><img src="assets/start/cloud_br.webp" alt="" draggable="false"></div></div>
+      <div class="cloud cloud--tl" aria-hidden="true"><div class="cloud-idle"><img src="assets/start/cloud_tl.webp" alt="" draggable="false"></div></div>
+      <div class="end-moon">
+        <img class="end-moon__img" src="assets/start/moon_end.webp" alt="月亮" draggable="false">
+        <p class="end-moon__text">结束</p>
+      </div>
+    </section>
+
+    <!-- 结束 15s 后的全屏淡出 -->
+    <div class="end-fade" id="endFade" hidden aria-hidden="true"></div>
+
+    <!-- ============ 升仙图拼图游戏 ============ -->
+    <section class="puzzle-game" id="puzzleGame" hidden aria-label="升仙图拼图">
+      <p class="puzzle-game__hint" id="puzzleGameHint">拖动碎片：正确相邻会自动吸附成一整块，拖入下方框内正确位置即固定</p>
+      <div class="puzzle-frame" id="puzzleFrame" aria-hidden="true"></div>
+      <div class="puzzle-game__pieces" id="puzzleGamePieces"></div>
+      <div class="puzzle-halves" id="puzzleHalves" hidden aria-hidden="true">
+        <div class="puzzle-half puzzle-half--top"></div>
+        <div class="puzzle-half puzzle-half--bottom"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 手机端竖屏：强制提示横屏阅览 -->
+  <div class="rotate-hint" id="rotateHint" hidden>
+    <div class="rotate-hint__phone" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="92" height="92">
+        <rect x="20" y="7" width="24" height="50" rx="6" fill="none" stroke="currentColor" stroke-width="3"/>
+        <line x1="28" y1="50" x2="36" y2="50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="rotate-hint__title">请横屏阅览</p>
+    <p class="rotate-hint__desc">将手机旋转至横屏后，即可继续浏览</p>
+  </div>
+</div>
+
+<script src="vendor/three/three.min.js"></script>
+<script src="vendor/three/OrbitControls.js"></script>
+<script src="vendor/three/GLTFLoader.js"></script>
+<script src="assets/models/tomb.glb.js"></script>
+<script src="assets/models/seal.glb.js"></script>
+<script src="assets/images/backwall.js"></script>
+<script src="assets/images/fangxiangshi.js"></script>
+<script src="assets/images/qinglong.js"></script>
+<script src="assets/images/baihu.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+<script src="js/chapter.js"></script>
+<script src="js/devnav.js"></script>
+</body>
+</html>
